@@ -2,6 +2,23 @@
 
 All notable changes to `koakademy/online-resources` will be documented in this file.
 
+## v1.4.0 - 2026-12-19
+
+### Added
+- **Model Context Protocol (MCP) Pilot Integration:**
+  - Declared `"mcp"` manifest block (`prefix: "online-resources"`, `enabled_by_default: true`) and optional `"suggest": { "laravel/mcp": "^1.0" }` so standalone installs stay lightweight.
+  - Added 6 school- and class-scoped MCP tools under `app/Mcp/Tools/`:
+    - `OnlineResourcesBrowseTool` (`online-resources-browse-tool`)
+    - `OnlineResourcesListHubsTool` (`online-resources-list-hubs-tool`)
+    - `OnlineResourcesExportQrTool` (`online-resources-export-qr-tool`)
+    - `OnlineResourcesManageCategoryTool` (`online-resources-manage-category-tool`)
+    - `OnlineResourcesManageLinkTool` (`online-resources-manage-link-tool`)
+    - `OnlineResourcesManageClassLinksTool` (`online-resources-manage-class-links-tool`)
+  - Added MCP contract tests (`tests/Feature/OnlineResourcesMcpContractTest.php`).
+
+### Changed
+- Adopted the shared `yukazakiri/koakademy-modules/.github/workflows/reusable-module-ci.yml@master` CI workflow and standardized `registry-dispatch.yml`.
+
 ## v1.3.0 - 2026-11-25
 
 ### Added
