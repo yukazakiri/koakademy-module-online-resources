@@ -27,6 +27,12 @@
         "online-resources.manage",
         "online-resources.export-qr"
     ],
+    "mcp": {
+        "enabled_by_default": true,
+        "prefix": "online-resources",
+        "redact_keys": [],
+        "instructions": "Use online-resources-* tools to inspect or manage school online resource hubs, categories, links, QR export metadata, and class-scoped links within the active school."
+    },
     "priority": 0,
     "providers": [
         "Modules\\OnlineResources\\Providers\\OnlineResourcesServiceProvider"
