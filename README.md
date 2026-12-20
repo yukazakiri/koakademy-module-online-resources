@@ -56,3 +56,13 @@ composer test
 ## License
 
 Licensed under the [AGPL-3.0-or-later](LICENSE.md).
+
+
+## MCP & AI Agent Support
+
+When installed inside a KoAkademy host with `laravel/mcp` enabled, this module dynamically registers its role-scoped MCP primitives into both `KoAkademyServer` (`ToolSearch`) and KoAkademy's built-in AI agents:
+
+- **Tools (prefix `online-resources-`):** `online-resources-browse-tool` (Admin, Faculty, Student), `online-resources-list-hubs-tool` (Admin), `online-resources-export-qr-tool` (Admin), `online-resources-manage-category-tool` (Admin write), `online-resources-manage-link-tool` (Admin write), `online-resources-manage-class-links-tool` (Faculty, `#[ReadOnlyActions(['list'])]`).
+- **Resource:** `module://online-resources/hub-directory` (role-scoped active school hub snapshot).
+- **Prompt:** `online-resources-curate-hub-prompt` (Admin & Faculty curation workflow).
+- **Skill:** `resources/mcp/skills/online-resources-curation/SKILL.md`.

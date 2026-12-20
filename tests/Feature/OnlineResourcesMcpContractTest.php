@@ -57,6 +57,10 @@ it('ships all six pilot MCP tool files with valid PHP syntax', function (): void
         expect($source)->toContain('namespace Modules\\OnlineResources\\Mcp\\Tools;')
             ->and($source)->toContain('use AuthorizesModuleMcpRequests;');
     }
+
+    expect(is_file($packageRoot.'/app/Mcp/Resources/OnlineResourcesHubDirectoryResource.php'))->toBeTrue()
+        ->and(is_file($packageRoot.'/app/Mcp/Prompts/OnlineResourcesCurateHubPrompt.php'))->toBeTrue()
+        ->and(is_file($packageRoot.'/resources/mcp/skills/online-resources-curation/SKILL.md'))->toBeTrue();
 });
 
 it('enforces safe http/https URL validation in OnlineResourceService::isSafeHttpUrl()', function (): void {

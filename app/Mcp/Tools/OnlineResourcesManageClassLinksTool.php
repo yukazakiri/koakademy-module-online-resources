@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Modules\OnlineResources\Mcp\Tools;
 
+use App\Mcp\Attributes\ReadOnlyActions;
 use App\Mcp\Concerns\AuthorizesModuleMcpRequests;
 use App\Models\Classes;
 use App\Models\School;
@@ -32,6 +33,7 @@ use Modules\OnlineResources\Services\OnlineResourceService;
 #[Description('List, create, update, or delete class-scoped online resource categories and links for classes assigned to the authenticated faculty member.')]
 #[IsDestructive]
 #[IsIdempotent]
+#[ReadOnlyActions(['list'])]
 final class OnlineResourcesManageClassLinksTool extends Tool
 {
     use AuthorizesModuleMcpRequests;
